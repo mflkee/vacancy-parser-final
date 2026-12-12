@@ -317,4 +317,30 @@ public class VacancyCrawlService {
         String message = cause.getMessage();
         return cause.getClass().getSimpleName() + (message == null ? "" : ": " + message);
     }
+
+    /** Сколько обходов запущено — для метрик УПП. */
+    public long urlsSubmittedCount() {
+        return urlsSubmitted.get();
+    }
+
+    /** Сколько адресов успешно разобрано. */
+    public long urlsSucceededCount() {
+        return urlsSucceeded.get();
+    }
+
+    /** Сколько адресов завершилось сбоем. */
+    public long urlsFailedCount() {
+        return urlsFailed.get();
+    }
+
+    /** Сколько записей добавлено в БД. */
+    public long savedCount() {
+        return savedTotal.get();
+    }
+
+    /** Сколько записей обновлено в БД. */
+    public long updatedCount() {
+        return updatedTotal.get();
+    }
+
 }
